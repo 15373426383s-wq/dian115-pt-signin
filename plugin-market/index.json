@@ -9,13 +9,13 @@
   {
    "id": "local.pt-signin",
    "name": "PT 签到助手",
-   "version": "1.9.52",
+   "version": "1.9.53",
    "author": "哆啦A豆",
    "description": "一个看板式的 PT 站点每日签到助手：多站点管理、自动签到、连续天数与签到日历。站点 Cookie 优先从宿主本地 CookieCloud 按站点域名读取（读不到自动回退到用户手填值），只发往对应站点；答题签到与图形验证码识别均优先调用宿主 AI，验证码识别失败可回退到用户自填接口；含 Turnstile 的站点会自动尝试浏览器仿真过盾。",
    "homepage": "https://github.com/15373426383s-wq/dian115-pt-signin",
-   "changelog": "v1.9.52：站点卡片视觉重构——站点 favicon 直连本站 /favicon.ico（no-referrer，失败回退域名哈希色首字母，不经第三方图标服务）、卡片状态色语义化（已签绿/待签紫蓝/异常橙红/停用灰）、顶部渐变条与徽章发光点、四列栅格 + 940/700/460 响应式降级，并新增手机竖版布局。v1.9.49–1.9.51：图形验证码站（playlet.cc 等）改为通用表单引擎，识别错误自动换图重试最多 5 次、提交后回读确认，新增站点诊断回显解析到的表单/验证码字段；杜比（uhddolby.com）支持填写 base32 密钥本机算 TOTP 自动过 2FA；站点清单重建为 18 个。v1.9.46：新增 JSON 接口签到（蜂巢 fengchao.chat）、我堡 Turnstile 浏览器过盾。",
-   "source_url": "https://raw.githubusercontent.com/15373426383s-wq/dian115-pt-signin/955f586e4c017000b21119b885a0ffe93f70c3fc/dist/pt-signin-1.9.52.dian115p",
-   "sha256": "ed39d31d6bdb09ece9ad6978fb0ddb60efbdcd0bb1ab54fba872ba58fb43dd9b",
+   "changelog": "v1.9.53：修复天空（hdsky.me）签到失效——站点改版后签到入口从 attendance.php 迁到 JS 触发的 showup.php，专属流程原有域名判断误写为 hdsky.my 导致不触发、仍去请求已废弃的 attendance.php 收到 404；现按 hdsky.me/hdsky.my 双域名识别，并从站点 URL 兜底取 host，不再依赖 UI 编辑不保留的 captchaMode 开关，编辑保存站点后也不会复发。v1.9.52：站点卡片视觉重构——站点 favicon 直连本站 /favicon.ico（no-referrer，失败回退域名哈希色首字母，不经第三方图标服务）、卡片状态色语义化（已签绿/待签紫蓝/异常橙红/停用灰）、顶部渐变条与徽章发光点、四列栅格 + 940/700/460 响应式降级，并新增手机竖版布局。v1.9.49–1.9.51：图形验证码站（playlet.cc 等）改为通用表单引擎，识别错误自动换图重试最多 5 次、提交后回读确认，新增站点诊断回显解析到的表单/验证码字段；杜比（uhddolby.com）支持填写 base32 密钥本机算 TOTP 自动过 2FA；站点清单重建为 18 个。v1.9.46：新增 JSON 接口签到（蜂巢 fengchao.chat）、我堡 Turnstile 浏览器过盾。",
+   "source_url": "https://raw.githubusercontent.com/15373426383s-wq/dian115-pt-signin/a0f50b3e2849d5c3cc7afc765ca86274763c1e6d/dist/pt-signin-1.9.53.dian115p",
+   "sha256": "ce04173509d351961f4fbe4caa72b886de3d2d3b1aa972c961aae748b8f8b653",
    "delivery": "protected-v4",
    "permissions": [
     "browser"
